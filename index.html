@@ -116,7 +116,7 @@
     .title-patch:after{content:"";position:absolute;right:-2px;top:0;bottom:0;width:3px;background:linear-gradient(transparent,rgba(255,255,255,.95),rgba(182,154,112,.6),transparent);box-shadow:0 0 8px rgba(255,248,231,.9);opacity:0}
     .gift-scene.in-view .title-patch{clip-path:inset(0 0 0 0)}
     .gift-scene.in-view .title-patch:after{opacity:1;animation:titleWipe 1.12s cubic-bezier(.65,0,.25,1) .72s both}
-    .new-title{position:relative;z-index:1;color:#8d1821;font:700 clamp(34px,8vw,59px)/1 'Noto Serif Devanagari',serif;text-shadow:0 2px 1px rgba(58,20,22,.12),0 5px 7px rgba(34,18,16,.22);letter-spacing:-.06em;opacity:0;clip-path:inset(0 100% 0 0);transition:opacity .3s ease 2s,clip-path 1s cubic-bezier(.2,.7,.18,1) 2s}
+    .new-title{position:relative;z-index:1;color:#8d1821;font:700 clamp(34px,8vw,59px)/1.3 'Noto Serif Devanagari',serif;padding:.08em 0 .18em;text-shadow:0 2px 1px rgba(58,20,22,.12),0 5px 7px rgba(34,18,16,.22);letter-spacing:-.06em;opacity:0;clip-path:inset(0 100% 0 0);transition:opacity .3s ease 2s,clip-path 1s cubic-bezier(.2,.7,.18,1) 2s}
     .gift-scene.in-view .new-title{opacity:1;clip-path:inset(0 0 0 0)}
     @keyframes titleWipe{0%{right:100%;opacity:1}90%{opacity:1}100%{right:-2px;opacity:0}}
     .gift-caption{margin:26px auto 0;color:var(--wine);font:italic clamp(34px,5vw,50px)/1.1 var(--serif)}.gift-sub{margin-top:10px;color:#887b70;font-size:9px;letter-spacing:.2em;text-transform:uppercase}.final-note{max-width:450px;margin:23px auto 0;color:#76685e;font:italic 18px/1.7 var(--serif)}
@@ -183,7 +183,7 @@
           <div class="coordinates-card">
             <div class="place">
               <div class="place-top"><span class="place-name">Goapl Bhar</span><span class="place-mark">A</span></div>
-              <input class="coord-input" id="locA" value="22.735722, 88.827518" aria-label="Panda location coordinates" autocomplete="off" spellcheck="false" readonly>
+              <input class="coord-input" id="locA" value="22.735722, 88.827518" aria-label="Gopal location coordinates" autocomplete="off" spellcheck="false" readonly>
             </div>
             <div class="place">
               <div class="place-top"><span class="place-name">Sakhi</span><span class="place-mark">L</span></div>
@@ -263,7 +263,7 @@
         <h2 class="display reveal reveal-delay-1">And now…<br><em>for you.</em></h2>
         <p class="body-copy reveal reveal-delay-2">A picture I wanted to keep close, with one little word that says everything.</p>
         <div class="portrait-frame">
-          <div class="portrait-inner"><img src="assets/Bairan.webp" alt="A vintage sketch portrait of Panda and Sakhi"><div class="title-patch" aria-label="The original title is gently erased and replaced with Sakhi"><span class="new-title">सखी</span></div></div>
+          <div class="portrait-inner"><img src="assets/Bairan.webp" alt="A vintage sketch portrait of Gopal and Sakhi"><div class="title-patch" aria-label="The original title is gently erased and replaced with Sakhi"><span class="new-title">सखी</span></div></div>
         </div>
         <div class="gift-caption reveal">Happy birthday, Sakhi.</div>
         <div class="gift-sub reveal reveal-delay-1">Across every mile · I am cheering for you</div>
@@ -330,9 +330,9 @@
     $('routeBtn').addEventListener('click',()=>{
       if(!updateDistance()){toast('Please enter both locations as latitude, longitude.');return;}
       const panel=$('mapPanel');panel.classList.remove('journey-started');void panel.offsetWidth;panel.classList.add('journey-started');
-      $('journeyStatus').innerHTML='STATUS · <b>ON ITS WAY</b><br>A little pink heart is travelling from Panda to Sakhi.';$('mapCaption').textContent='A little closer, Panda. ♥';
+      $('journeyStatus').innerHTML='STATUS · <b>ON ITS WAY</b><br>A little pink heart is travelling from Gopal to Sakhi.';$('mapCaption').textContent='A little closer, Gopal. ♥';
       $('routeBtn').disabled=true;$('routeBtn').textContent='Connecting…';
-      setTimeout(()=>{$('journeyStatus').innerHTML='STATUS · <b>CONNECTED</b><br>Panda and Sakhi. Two places, one birthday wish.';$('mapCaption').textContent='Panda → Sakhi. Always connected.';$('routeBtn').disabled=false;$('routeBtn').innerHTML='Replay our journey <span class="arrow">↻</span>';},5200);
+      setTimeout(()=>{$('journeyStatus').innerHTML='STATUS · <b>CONNECTED</b><br>Gopal and Sakhi. Two places, one birthday wish.';$('mapCaption').textContent='Gopal → Sakhi. Always connected.';$('routeBtn').disabled=false;$('routeBtn').innerHTML='Replay our journey <span class="arrow">↻</span>';},5200);
     });
 
     // Chat template: sequential bubbles, with every line editable in CHAT_MESSAGES.
