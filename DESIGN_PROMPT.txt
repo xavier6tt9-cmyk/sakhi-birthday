@@ -1,0 +1,15 @@
+REDESIGN PROMPT — SAKHI / MOBILE CINEMATIC SCROLL EXPERIENCE
+
+Redesign this birthday website as a mobile-first, scroll-driven romantic story. It must NOT show the entire experience at once. Make every chapter feel like a separate full-screen page/slide, revealed one after another as the visitor scrolls. Use scroll-snap proximity (not mandatory) so natural mobile scrolling remains smooth.
+
+Visual identity: premium vintage editorial, antique ivory paper, delicate paper grain, ink-black sketch details, deep burgundy, muted blush pink, restrained antique gold. Use elegant serif display type and clean sans-serif UI. Use Roman Bangla mixed with English for all authored messages. Do not use Bengali script for the site copy. The final artwork may retain the requested Hindi word सखी.
+
+Chapter flow:
+01 The Invitation — quiet opening with a single invitation and one CTA. Do not reveal the final photo here.
+02 The Distance — editable Location A/B coordinates; calculate the straight-line distance locally; animate a delicate pink route and a tiny heart from A to B. It is a visual simulation, not live GPS.
+03 A Little Conversation — a premium messaging interface. Reveal one chat bubble at a time with a typing indicator and a Next Message action. Keep all question-and-answer strings in a clearly marked CHAT_MESSAGES array so the owner can edit/append/remove them easily.
+04 The Little Letters — show only one letter at a time, with a progress indicator and Next Note action. Store copy in a clearly marked LETTERS array.
+05 Why You Are Special — a quiet full-screen cinematic birthday message.
+06 The Last Little Gift — reveal the supplied couple portrait only at the end. Cover the old title area with a parchment patch and show सखी in burgundy Devanagari typography. Do not alter faces or the sketch itself.
+
+Technical requirements: responsive mobile-first HTML/CSS/JS, no heavy animation libraries, IntersectionObserver reveals, lightweight CSS transforms, passive scroll progress, accessible labels, reduced-motion support, safe-area-aware music dock, no audio autoplay. Keep the site smooth on mid-range phones. Avoid huge scroll-jacking transitions, heavy WebGL, autoplay audio, excessive particles, or simultaneous content cards.

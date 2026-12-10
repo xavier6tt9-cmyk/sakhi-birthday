@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1e9dc">
+  <meta name="description" content="A little birthday journey, made with love.">
+  <title>SAKHI — A Little Birthday Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Sacramento&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#f1e9dc;--paper-light:#faf6ee;--ink:#27211f;--muted:#766b62;
+      --wine:#78242e;--wine-deep:#321f25;--rose:#d87998;--rose-light:#f0b8c8;
+      --gold:#b69a70;--line:rgba(55,40,34,.16);--serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'DM Sans',Arial,sans-serif;--script:'Sacramento',cursive;
+      --shadow:0 24px 70px rgba(54,36,29,.12);--ease:cubic-bezier(.22,.7,.18,1);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-snap-type:y proximity;background:var(--paper)}
+    body{margin:0;color:var(--ink);font-family:var(--sans);overflow-x:hidden;background:var(--paper);-webkit-font-smoothing:antialiased}
+    button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+    ::selection{background:var(--rose-light);color:var(--wine-deep)}
+    .grain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.105;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+    .progress-track{height:2px;position:fixed;z-index:60;top:0;left:0;right:0;background:rgba(120,36,46,.10)}.progress-fill{height:100%;width:0;background:var(--wine);transform-origin:left;transition:width .15s linear}
+    .topbar{position:fixed;z-index:50;top:2px;left:0;right:0;height:62px;padding:0 clamp(18px,5vw,70px);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+    .brand{pointer-events:auto;text-decoration:none;color:var(--wine);font:600 25px var(--serif);letter-spacing:.19em}.brand small{display:block;font:8px var(--sans);letter-spacing:.27em;color:var(--muted);margin-top:-3px}
+    .chapter-indicator{pointer-events:none;color:#766b62;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+    .scene{position:relative;min-height:100svh;padding:100px clamp(22px,7vw,100px) 82px;display:flex;align-items:center;justify-content:center;overflow:hidden;scroll-snap-align:start;isolation:isolate}
+    .scene-inner{width:min(1060px,100%);margin:0 auto;position:relative;z-index:2}
+    .eyebrow{display:flex;align-items:center;gap:11px;color:var(--wine);font-size:9px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:27px;height:1px;background:var(--gold)}
+    .display{font:500 clamp(55px,9vw,112px)/.83 var(--serif);letter-spacing:-.045em;margin:22px 0 22px}
+    .display em{font-weight:400;color:var(--wine)}
+    .body-copy{max-width:460px;color:var(--muted);font-size:13px;line-height:1.9;letter-spacing:.01em}
+    .small-caps{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+    .primary-btn{border:1px solid var(--wine);background:var(--wine);color:#fff8ef;min-height:52px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 12px 28px rgba(93,31,41,.17);transition:transform .35s var(--ease),background .35s,border-color .35s}
+    .primary-btn:hover{transform:translateY(-3px);background:#5c1923;border-color:#5c1923}.primary-btn:active{transform:translateY(-1px)}
+    .ghost-btn{border:0;border-bottom:1px solid rgba(120,36,46,.35);background:transparent;color:var(--wine);padding:11px 0;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    .arrow{font-size:16px;line-height:0}
+    .scene-kicker{margin-top:26px;display:flex;align-items:center;gap:13px;color:#8a7c70;font-size:9px;letter-spacing:.17em;text-transform:uppercase}
+    .scene-kicker:before{content:"";height:1px;width:40px;background:var(--gold)}
+    .scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:#86796e;font-size:8px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;z-index:4}
+    .scroll-cue:after{content:"";height:31px;width:1px;background:linear-gradient(var(--gold),transparent);position:absolute;left:50%;top:19px;animation:cue 1.8s infinite}
+    @keyframes cue{0%{transform:scaleY(.2);transform-origin:top;opacity:0}35%{opacity:1}100%{transform:scaleY(1);transform-origin:top;opacity:0}}
+    .reveal{opacity:0;transform:translate3d(0,32px,0);transition:opacity .9s var(--ease),transform .9s var(--ease)}.reveal.in-view{opacity:1;transform:translate3d(0,0,0)}
+    .reveal-delay-1{transition-delay:.12s}.reveal-delay-2{transition-delay:.24s}.reveal-delay-3{transition-delay:.36s}
+
+    /* Scene 01 — invitation */
+    .hero-scene{background:radial-gradient(ellipse at 78% 46%,rgba(217,121,152,.12),transparent 34%),linear-gradient(135deg,#f5eee3,#eee3d4)}
+    .hero-scene:before{content:"";position:absolute;width:min(72vw,760px);height:min(72vw,760px);border:1px solid rgba(182,154,112,.24);border-radius:50%;right:-26vw;top:12%;box-shadow:0 0 0 32px rgba(182,154,112,.035),0 0 0 75px rgba(182,154,112,.025)}
+    .hero-layout{display:grid;grid-template-columns:1fr .75fr;align-items:center;gap:5vw}
+    .hero-title{max-width:760px}.hero-title .display{font-size:clamp(70px,11vw,138px)}
+    .hero-title .script-line{font:400 clamp(34px,5vw,57px)/1.1 var(--script);color:var(--wine);margin:-1px 0 21px 6px;transform:rotate(-4deg);transform-origin:left}
+    .hero-seal{width:min(100%,340px);aspect-ratio:1/1.12;position:relative;margin:auto;display:grid;place-items:center}
+    .seal-ring{position:absolute;inset:10%;border:1px solid rgba(120,36,46,.25);border-radius:50%;transform:rotate(-15deg)}.seal-ring:before,.seal-ring:after{content:"";position:absolute;inset:11px;border:1px dashed rgba(182,154,112,.6);border-radius:50%}.seal-ring:after{inset:-13px;border-style:solid;border-color:rgba(182,154,112,.18)}
+    .seal-center{width:62%;aspect-ratio:1;border-radius:50%;background:rgba(255,250,241,.52);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(7deg)}
+    .seal-heart{color:var(--wine);font:40px var(--serif);margin-bottom:9px}.seal-word{font:italic 34px var(--serif);color:var(--wine)}.seal-caption{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:#897a6b;margin-top:8px}
+    .hero-stamp{position:absolute;right:0;bottom:8%;font:italic 20px var(--serif);color:#927d69;transform:rotate(-11deg)}
+    .hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:32px}
+
+    /* Scene 02 — distance map */
+    .journey-scene{background:#eee5d7}
+    .journey-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.9%,rgba(92,70,56,.035) 50%,transparent 50.1%),linear-gradient(rgba(92,70,56,.035) 1px,transparent 1px);background-size:100% 100%,100% 86px;mask-image:linear-gradient(transparent,black 20%,black 80%,transparent)}
+    .journey-head{text-align:center;margin:0 auto 35px;max-width:680px}.journey-head .eyebrow{justify-content:center}.journey-head .eyebrow:after{content:"";width:27px;height:1px;background:var(--gold)}
+    .journey-head .display{font-size:clamp(48px,7vw,83px)}.journey-head .body-copy{margin:0 auto}
+    .journey-board{display:grid;grid-template-columns:.78fr 1.22fr;gap:15px;max-width:930px;margin:auto;align-items:stretch}
+    .coordinates-card{background:rgba(250,246,238,.78);border:1px solid rgba(99,72,58,.15);padding:25px 23px;display:flex;flex-direction:column;justify-content:space-between;min-height:350px;box-shadow:0 18px 50px rgba(70,49,35,.055)}
+    .place{padding:0 0 20px;border-bottom:1px solid var(--line)}.place+.place{padding-top:20px}.place-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.place-name{font:500 25px var(--serif);color:var(--wine)}.place-mark{width:24px;height:24px;border:1px solid rgba(120,36,46,.32);border-radius:50%;display:grid;place-items:center;font:11px var(--serif);color:var(--wine)}
+    .coord-input{width:100%;border:0;border-bottom:1px solid rgba(80,59,47,.2);background:transparent;border-radius:0;padding:8px 0;color:#72675c;font-size:11px;outline:none}.coord-input:focus{border-color:var(--wine)}
+    .distance-readout{display:flex;align-items:end;justify-content:space-between;padding-top:18px}.distance-num{font:500 43px/.9 var(--serif);color:var(--wine)}.distance-note{font-size:8px;line-height:1.6;letter-spacing:.13em;text-transform:uppercase;text-align:right;color:#897c70}
+    .map-panel{position:relative;min-height:350px;overflow:hidden;border:1px solid rgba(99,72,58,.15);background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.8),transparent 68%),#e7ddcb;box-shadow:0 18px 50px rgba(70,49,35,.055)}
+    .map-panel:before{content:"";position:absolute;inset:0;opacity:.35;background-image:linear-gradient(30deg,transparent 48%,#b4a38b 49%,transparent 50%),linear-gradient(130deg,transparent 48%,#b4a38b 49%,transparent 50%);background-size:180px 150px,230px 190px}
+    .map-topline{position:absolute;z-index:2;top:17px;left:18px;right:18px;display:flex;justify-content:space-between;color:#837466;font-size:8px;letter-spacing:.17em;text-transform:uppercase}
+    .map-drawing{position:absolute;inset:0;width:100%;height:100%}.map-halo{fill:#fff7ee;stroke:#d87998;stroke-width:1.4}.map-dot{fill:var(--wine);stroke:#fff8ef;stroke-width:3}.map-dot.end{fill:#d87998}.route-base{fill:none;stroke:rgba(255,255,255,.95);stroke-width:8;stroke-linecap:round}.route-line{fill:none;stroke:#d87998;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:750;stroke-dashoffset:750}.journey-started .route-line{animation:routeDraw 5s var(--ease) forwards}.travelling-heart{opacity:0}.journey-started .travelling-heart{opacity:1;animation:heartTravel 5s var(--ease) forwards}
+    @keyframes routeDraw{to{stroke-dashoffset:0}}@keyframes heartTravel{0%{offset-distance:0%}100%{offset-distance:100%}}
+    .map-bottomline{position:absolute;bottom:16px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;z-index:2;color:#74675c;font-size:9px}.map-bottomline strong{font-weight:500;color:var(--wine)}
+    .journey-controls{max-width:930px;margin:17px auto 0;display:flex;align-items:center;justify-content:space-between;gap:15px}.journey-status{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#86786d;line-height:1.65}.journey-status b{color:var(--wine);font-weight:600}
+
+    /* Scene 03 — editable chat template */
+    .chat-scene{background:radial-gradient(ellipse at 50% 110%,rgba(217,121,152,.16),transparent 45%),#302329;color:#f5ecdf}
+    .chat-scene:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) .65px,transparent .65px);background-size:19px 19px;opacity:.15}
+    .chat-layout{display:grid;grid-template-columns:.8fr 1fr;gap:clamp(30px,7vw,90px);align-items:center;max-width:900px;margin:auto}
+    .chat-copy .eyebrow{color:#eab2c1}.chat-copy .eyebrow:before{background:#be9c79}.chat-copy .display{font-size:clamp(50px,7vw,84px)}.chat-copy .display em{color:#e6a5b7}.chat-copy .body-copy{color:#cbbdb5}.chat-tip{margin-top:25px;color:#ad9d94;font-size:9px;line-height:1.7;letter-spacing:.08em}
+    .chat-device{width:100%;max-width:440px;margin:auto;border:1px solid rgba(255,236,227,.18);border-radius:25px;background:rgba(250,245,237,.96);color:var(--ink);padding:11px;box-shadow:0 30px 90px rgba(0,0,0,.25);transform:rotate(.6deg)}
+    .chat-window{border:1px solid rgba(83,55,46,.1);border-radius:17px;overflow:hidden;background:#f6f0e7;min-height:390px;display:flex;flex-direction:column}
+    .chat-head{display:flex;align-items:center;gap:11px;padding:14px 15px;background:#fbf7ef;border-bottom:1px solid rgba(83,55,46,.1)}.chat-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ead3d0;color:var(--wine);font:italic 19px var(--serif)}.chat-head strong{display:block;font:500 17px var(--serif);color:var(--wine)}.chat-head small{display:block;font-size:8px;color:#8c8075;letter-spacing:.08em;margin-top:2px}
+    .chat-feed{padding:17px 13px 10px;display:flex;flex:1;flex-direction:column;gap:11px;overflow:auto;max-height:330px;scrollbar-width:thin;scrollbar-color:#d8b7b7 transparent}
+    .bubble{max-width:85%;padding:11px 13px;font-size:11px;line-height:1.65;box-shadow:0 3px 12px rgba(52,36,28,.045);animation:bubbleIn .45s var(--ease) both}.bubble.me{align-self:flex-end;background:#7c3541;color:#fff6ed;border-radius:13px 13px 3px 13px}.bubble.her{align-self:flex-start;background:#fffdf8;color:#51443e;border:1px solid rgba(83,55,46,.08);border-radius:13px 13px 13px 3px}.bubble-meta{display:block;font-size:7px;letter-spacing:.14em;text-transform:uppercase;opacity:.64;margin-bottom:4px}
+    @keyframes bubbleIn{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .typing{align-self:flex-start;background:#fffdf8;border-radius:13px;padding:12px 15px;display:flex;gap:4px}.typing i{width:4px;height:4px;border-radius:50%;background:#a68d86;animation:typing 1s infinite alternate}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}@keyframes typing{to{opacity:.25;transform:translateY(-3px)}}
+    .chat-compose{padding:11px 12px;border-top:1px solid rgba(83,55,46,.1);display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fbf7ef}.chat-counter{font-size:8px;color:#98887d;letter-spacing:.1em}.chat-next{border:0;background:var(--wine);color:#fff7ed;border-radius:20px;padding:10px 15px;font-size:8px;letter-spacing:.12em;text-transform:uppercase}.chat-next:disabled{opacity:.5}
+
+    /* Scene 04 — letters one at a time */
+    .letter-scene{background:linear-gradient(135deg,#f7f0e5,#eee2d2)}
+    .letter-layout{max-width:850px;margin:auto;text-align:center}.letter-layout .eyebrow{justify-content:center}.letter-layout .eyebrow:after{content:"";width:27px;height:1px;background:var(--gold)}
+    .letter-layout .display{font-size:clamp(48px,7vw,84px)}
+    .letter-paper{position:relative;max-width:650px;min-height:290px;margin:33px auto 20px;padding:clamp(28px,5vw,55px);text-align:left;background:rgba(255,252,245,.76);border:1px solid rgba(120,36,46,.15);box-shadow:var(--shadow);transform:rotate(-.4deg)}
+    .letter-paper:before{content:"";position:absolute;inset:10px;border:1px solid rgba(182,154,112,.23);pointer-events:none}.letter-paper:after{content:"";position:absolute;top:0;left:50%;width:1px;height:24px;background:var(--gold)}
+    .letter-count{font-size:8px;letter-spacing:.2em;color:var(--wine);text-transform:uppercase}.letter-heading{font:italic 35px/1.05 var(--serif);color:var(--wine);margin:22px 0 13px}.letter-text{max-width:530px;color:#675a50;font-size:13px;line-height:2}.letter-sign{font:italic 25px var(--script);color:var(--wine);text-align:right;margin-top:20px}
+    .letter-controls{display:flex;align-items:center;justify-content:center;gap:22px}.letter-dots{display:flex;gap:7px}.letter-dots span{width:5px;height:5px;border-radius:50%;background:#cbbcac;transition:transform .3s,background .3s}.letter-dots span.active{background:var(--wine);transform:scale(1.55)}
+
+    /* Scene 05 — birthday reason */
+    .wish-scene{background:#3a282e;color:#f4eadd;text-align:center}.wish-scene:before{content:"";position:absolute;width:75vw;height:75vw;max-width:850px;max-height:850px;border:1px solid rgba(232,176,190,.18);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 35px rgba(232,176,190,.025),0 0 0 80px rgba(232,176,190,.02)}
+    .wish-content{max-width:780px;margin:auto}.wish-content .eyebrow{justify-content:center;color:#e8adbd}.wish-content .eyebrow:after{content:"";width:27px;height:1px;background:#be9c79}.wish-content .display{font-size:clamp(54px,9vw,105px)}.wish-content .display em{color:#e7a5b8}.wish-text{max-width:540px;margin:26px auto 0;color:#d0c0b8;font:italic clamp(19px,2.5vw,26px)/1.65 var(--serif)}.wish-sign{margin-top:35px;color:#e5b0bd;font:32px var(--script);transform:rotate(-4deg)}
+
+    /* Scene 06 — final gift */
+    .gift-scene{background:radial-gradient(ellipse at 50% 45%,rgba(217,121,152,.13),transparent 38%),#eee5d8;text-align:center;padding-bottom:100px}
+    .gift-content{max-width:720px;margin:auto}.gift-content .eyebrow{justify-content:center}.gift-content .eyebrow:after{content:"";width:27px;height:1px;background:var(--gold)}.gift-content .display{font-size:clamp(50px,7vw,83px)}.gift-content .body-copy{margin:0 auto}
+    .portrait-frame{width:min(78vw,370px);margin:35px auto 0;padding:10px;position:relative;background:rgba(255,251,243,.72);border:1px solid rgba(120,36,46,.24);box-shadow:0 28px 80px rgba(54,36,29,.19);transform:rotate(-1deg);opacity:0;translate:0 35px;transition:opacity 1s var(--ease),translate 1s var(--ease)}.gift-scene.in-view .portrait-frame{opacity:1;translate:0 0;transition-delay:.22s}
+    .portrait-inner{position:relative;overflow:hidden;aspect-ratio:1/2}.portrait-inner img{display:block;width:100%;height:100%;object-fit:cover}
+    /* The original बैरन title is covered by a parchment wipe, then सखी is revealed. */
+    .title-patch{position:absolute;top:3.1%;left:26.5%;width:47.5%;height:13.7%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 48% 38%,#f9f2e5 0%,#f3ead8 69%,#e9dec8 100%);filter:drop-shadow(0 2px 2px rgba(65,46,36,.08));clip-path:inset(0 100% 0 0);transition:clip-path 1.18s cubic-bezier(.65,0,.25,1) .72s;}
+    .title-patch:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(4deg,rgba(120,96,70,.045) 0 1px,transparent 1px 4px);opacity:.72}
+    .title-patch:after{content:"";position:absolute;right:-2px;top:0;bottom:0;width:3px;background:linear-gradient(transparent,rgba(255,255,255,.95),rgba(182,154,112,.6),transparent);box-shadow:0 0 8px rgba(255,248,231,.9);opacity:0}
+    .gift-scene.in-view .title-patch{clip-path:inset(0 0 0 0)}
+    .gift-scene.in-view .title-patch:after{opacity:1;animation:titleWipe 1.12s cubic-bezier(.65,0,.25,1) .72s both}
+    .new-title{position:relative;z-index:1;color:#8d1821;font:700 clamp(34px,8vw,59px)/1 'Noto Serif Devanagari',serif;text-shadow:0 2px 1px rgba(58,20,22,.12),0 5px 7px rgba(34,18,16,.22);letter-spacing:-.06em;opacity:0;clip-path:inset(0 100% 0 0);transition:opacity .3s ease 2s,clip-path 1s cubic-bezier(.2,.7,.18,1) 2s}
+    .gift-scene.in-view .new-title{opacity:1;clip-path:inset(0 0 0 0)}
+    @keyframes titleWipe{0%{right:100%;opacity:1}90%{opacity:1}100%{right:-2px;opacity:0}}
+    .gift-caption{margin:26px auto 0;color:var(--wine);font:italic clamp(34px,5vw,50px)/1.1 var(--serif)}.gift-sub{margin-top:10px;color:#887b70;font-size:9px;letter-spacing:.2em;text-transform:uppercase}.final-note{max-width:450px;margin:23px auto 0;color:#76685e;font:italic 18px/1.7 var(--serif)}
+    .restart{margin-top:28px;border:0;background:transparent;color:var(--wine);font-size:9px;letter-spacing:.17em;text-transform:uppercase;border-bottom:1px solid rgba(120,36,46,.3);padding:10px 0}
+
+    .footer{background:#2e2225;color:#c9b9ad;text-align:center;padding:25px 16px;font-size:8px;letter-spacing:.19em;text-transform:uppercase}
+    .music-ambience{position:fixed;width:200px;height:200px;right:0;bottom:0;z-index:1;overflow:hidden;opacity:.001;pointer-events:none}
+    .music-ambience audio{display:block;width:1px;height:1px}
+    .toast{position:fixed;z-index:80;bottom:82px;left:50%;transform:translate(-50%,10px);opacity:0;pointer-events:none;max-width:calc(100vw - 36px);background:#34252a;color:#fff4e9;padding:12px 16px;font-size:10px;line-height:1.5;box-shadow:var(--shadow);transition:.3s}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+    @media(max-width:760px){
+      html{scroll-snap-type:y proximity}.topbar{height:54px;padding:0 19px}.brand{font-size:22px}.chapter-indicator{font-size:8px;letter-spacing:.13em}
+      .scene{min-height:100svh;padding:85px 21px 86px}.hero-layout{grid-template-columns:1fr;gap:5px}.hero-title{padding-top:12px}.hero-title .display{font-size:clamp(64px,17vw,95px);line-height:.82;margin-top:18px}.hero-title .script-line{font-size:40px;margin-top:5px}.hero-title .body-copy{font-size:12px;max-width:330px}.hero-seal{width:190px;margin:12px auto 0;aspect-ratio:1.1}.seal-center{width:58%}.seal-heart{font-size:29px;margin-bottom:4px}.seal-word{font-size:26px}.seal-caption{font-size:6px}.hero-stamp{right:5%;bottom:5%;font-size:15px}.hero-actions{margin-top:23px;gap:17px}.primary-btn{min-height:49px;padding:0 18px;font-size:9px}.ghost-btn{font-size:9px}.scroll-cue{bottom:26px}
+      .journey-head{margin-bottom:21px}.journey-head .display{font-size:clamp(48px,13vw,70px);margin:15px 0}.journey-head .body-copy{font-size:11px}.journey-board{grid-template-columns:1fr;gap:10px}.coordinates-card{min-height:auto;padding:17px 18px;display:grid;grid-template-columns:1fr 1fr;column-gap:17px;row-gap:10px}.place{padding-bottom:10px}.place+.place{padding-top:0;border-bottom:1px solid var(--line)}.place-name{font-size:21px}.place-mark{width:21px;height:21px}.coord-input{font-size:10px;padding:7px 0}.distance-readout{grid-column:1/-1;padding-top:8px}.distance-num{font-size:35px}.map-panel{min-height:220px}.map-topline{top:12px;left:13px;right:13px;font-size:7px}.map-bottomline{bottom:12px;left:13px;right:13px;font-size:8px}.journey-controls{margin-top:12px;align-items:center}.journey-status{font-size:8px}.journey-controls .primary-btn{min-height:43px;padding:0 13px;white-space:nowrap;font-size:8px}
+      .chat-layout{grid-template-columns:1fr;gap:19px;max-width:470px}.chat-copy{text-align:center}.chat-copy .eyebrow{justify-content:center}.chat-copy .eyebrow:after{content:"";width:27px;height:1px;background:#be9c79}.chat-copy .display{font-size:clamp(48px,13vw,68px);margin:14px 0}.chat-copy .body-copy{margin:0 auto;font-size:11px}.chat-tip{display:none}.chat-device{max-width:400px}.chat-window{min-height:315px}.chat-feed{max-height:245px}.chat-head{padding:10px 13px}.chat-avatar{width:30px;height:30px}.chat-head strong{font-size:15px}.bubble{font-size:10px;padding:9px 11px}
+      .letter-layout .display{font-size:clamp(48px,12vw,70px);margin:14px 0}.letter-paper{margin:22px auto 18px;min-height:275px;padding:28px 24px}.letter-heading{font-size:31px;margin:19px 0 12px}.letter-text{font-size:12px;line-height:1.9}.letter-controls{gap:16px}.letter-controls .primary-btn{min-height:45px}
+      .wish-content .display{font-size:clamp(54px,14vw,82px)}.wish-text{font-size:20px;max-width:330px;margin-top:20px}.wish-sign{margin-top:26px}
+      .gift-content .display{font-size:clamp(48px,12vw,68px);margin:14px 0}.gift-content .body-copy{font-size:11px}.portrait-frame{width:min(76vw,330px);margin-top:26px;padding:8px}.gift-caption{font-size:38px;margin-top:22px}.final-note{font-size:16px;max-width:320px}
+    }
+    @media(max-height:720px) and (max-width:760px){.scene{padding-top:72px;padding-bottom:74px}.hero-seal{width:145px}.hero-title .display{font-size:68px}.hero-title .script-line{font-size:34px}.chat-layout{gap:12px}.chat-window{min-height:270px}.chat-feed{max-height:200px}.map-panel{min-height:190px}.coordinates-card{padding:13px 15px}.letter-paper{min-height:240px;padding:24px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.portrait-frame{opacity:1;translate:0 0}.title-patch{clip-path:inset(0)!important}.new-title{opacity:1!important;clip-path:inset(0)!important}}
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <header class="topbar">
+    <a class="brand" href="#opening" aria-label="Sakhi home">SAKHI<small>A LITTLE BIRTHDAY JOURNEY</small></a>
+    <div class="chapter-indicator" id="chapterIndicator">01 / 06 · THE INVITATION</div>
+  </header>
+
+  <main id="story">
+    <!-- SCENE 01: invitation. Keep this screen intentionally quiet. -->
+    <section class="scene hero-scene" id="opening" data-chapter="THE INVITATION">
+      <div class="scene-inner hero-layout">
+        <div class="hero-title">
+          <div class="eyebrow reveal">A little something, just for you</div>
+          <h1 class="display reveal reveal-delay-1">A story<br>called <em>you.</em></h1>
+          <div class="script-line reveal reveal-delay-2">from GopalBhar to Sakhi</div>
+          <p class="body-copy reveal reveal-delay-2">No big speech. No ordinary birthday card. Just a tiny journey made for one very special person — one scene at a time.</p>
+          <div class="hero-actions reveal reveal-delay-3">
+            <button class="primary-btn" id="beginBtn">Begin our story <span class="arrow">↗</span></button>
+            <span class="small-caps">Gopal BHar to Sakhi</span>
+          </div>
+          <div class="scene-kicker reveal reveal-delay-3">Take your time. This is yours.</div>
+        </div>
+        <div class="hero-seal reveal reveal-delay-2" aria-hidden="true">
+          <div class="seal-ring"></div><div class="seal-center"><div class="seal-heart">♡</div><div class="seal-word">for you</div><div class="seal-caption">a birthday keepsake</div></div>
+          <div class="hero-stamp">only you, always</div>
+        </div>
+      </div>
+      <div class="scroll-cue">Scroll to begin</div>
+    </section>
+
+    <!-- SCENE 02: two editable coordinates and a simulated connection. -->
+    <section class="scene journey-scene" id="journey" data-chapter="THE DISTANCE">
+      <div class="scene-inner">
+        <div class="journey-head">
+          <div class="eyebrow reveal">Chapter one · two places, one story</div>
+          <h2 class="display reveal reveal-delay-1">Miles apart,<br><em>heart to heart.</em></h2>
+          <p class="body-copy reveal reveal-delay-2">There are two dots on this little map. One is Gopal Bhar. The other is Sakhi. Let's connect them.</p>
+        </div>
+        <div class="journey-board reveal reveal-delay-2">
+          <div class="coordinates-card">
+            <div class="place">
+              <div class="place-top"><span class="place-name">Goapl Bhar</span><span class="place-mark">A</span></div>
+              <input class="coord-input" id="locA" value="22.735722, 88.827518" aria-label="Panda location coordinates" autocomplete="off" spellcheck="false" readonly>
+            </div>
+            <div class="place">
+              <div class="place-top"><span class="place-name">Sakhi</span><span class="place-mark">L</span></div>
+              <input class="coord-input" id="locB" value="23.003139, 90.009000" aria-label="Sakhi location coordinates" autocomplete="off" spellcheck="false" readonly>
+            </div>
+            <div class="distance-readout"><strong class="distance-num" id="distanceValue">125 km</strong><span class="distance-note">apart on the map<br>closer in every wish</span></div>
+          </div>
+          <div>
+            <div class="map-panel" id="mapPanel">
+              <div class="map-topline"><span>A · GopalBhar</span><span>l · Sakhi</span></div>
+              <svg class="map-drawing" viewBox="0 0 600 340" preserveAspectRatio="none" role="img" aria-label="An animated pink line connecting two locations">
+                <path d="M-20 90 C75 35 120 150 205 112 S355 34 620 90 M-20 245 C85 177 150 272 236 218 S410 170 625 246 M115 -20 C175 65 76 145 163 204 S220 295 178 360 M440 -20 C365 80 476 142 395 220 S440 304 520 365" fill="none" stroke="rgba(124,99,72,.16)" stroke-width="1.2"/>
+                <path d="M76 247 C155 280 193 168 278 183 S411 85 522 101" class="route-base"/>
+                <path d="M76 247 C155 280 193 168 278 183 S411 85 522 101" class="route-line"/>
+                <circle cx="76" cy="247" r="13" class="map-halo"/><circle cx="76" cy="247" r="5" class="map-dot"/>
+                <circle cx="522" cy="101" r="13" class="map-halo"/><circle cx="522" cy="101" r="5" class="map-dot end"/>
+                <g class="travelling-heart" id="travellingHeart" style="offset-path:path('M 76 247 C 155 280 193 168 278 183 S 411 85 522 101');offset-rotate:0deg"><circle r="13" fill="#fff8ef" opacity=".96"/><text text-anchor="middle" dominant-baseline="central" font-size="16" fill="#b94d70">♥</text></g>
+              </svg>
+              <div class="map-bottomline"><span>NOT LIVE GPS · A LITTLE SIMULATION</span><strong id="mapCaption">Gopal → Sakhi · ready when you are ♥</strong></div>
+            </div>
+            <div class="journey-controls"><div class="journey-status" id="journeyStatus">STATUS · <b>NOT CONNECTED</b><br>Ready when you are.</div><button class="primary-btn" id="routeBtn">Connect our dots <span class="arrow">↗</span></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 03: chat messages are editable in CHAT_MESSAGES below. -->
+    <section class="scene chat-scene" id="conversation" data-chapter="A LITTLE CONVERSATION">
+      <div class="scene-inner chat-layout">
+        <div class="chat-copy">
+          <div class="eyebrow reveal">Chapter two · just between us</div>
+          <h2 class="display reveal reveal-delay-1">Can we talk<br><em>a little?</em></h2>
+          <p class="body-copy reveal reveal-delay-2">A tiny chat, like the ones I wish we could have right now. Tap next and let the conversation unfold.</p>
+        </div>
+        <div class="chat-device reveal reveal-delay-2">
+          <div class="chat-window">
+            <div class="chat-head"><div class="chat-avatar">♡</div><div><strong>You & Me</strong><small>our little conversation</small></div></div>
+            <div class="chat-feed" id="chatFeed" aria-live="polite">
+              <div class="bubble me"><span class="bubble-meta">Me · a little note</span>Hey, birthday girl. Ekta kotha bolbo?</div>
+            </div>
+            <div class="chat-compose"><span class="chat-counter" id="chatCounter">01 / 06 MESSAGES</span><button class="chat-next" id="chatNext">Next message →</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 04: one letter at a time; never a grid of cards. -->
+    <section class="scene letter-scene" id="letters" data-chapter="THE LITTLE LETTERS">
+      <div class="scene-inner letter-layout">
+        <div class="eyebrow reveal">Chapter three · things I want you to know</div>
+        <h2 class="display reveal reveal-delay-1">A few words,<br><em>from me to you.</em></h2>
+        <div class="letter-paper reveal reveal-delay-2" id="letterPaper">
+          <div class="letter-count" id="letterCount">NOTE 01 · THE HONEST PART</div>
+          <h3 class="letter-heading" id="letterHeading">Even after the storms…</h3>
+          <p class="letter-text" id="letterText">Amader moddhe jhamela hoyeche, kichu kotha hoyto thik moto bola hoyni. But none of that changes how much you mean to me. I still choose us, with a softer heart and a little more understanding.</p>
+          <div class="letter-sign">always, me</div>
+        </div>
+        <div class="letter-controls reveal reveal-delay-3"><div class="letter-dots" id="letterDots" aria-label="Letter progress"><span class="active"></span><span></span><span></span><span></span></div><button class="primary-btn" id="letterNext">Read the next note <span class="arrow">→</span></button></div>
+      </div>
+    </section>
+
+    <!-- SCENE 05: quiet emotional pause. -->
+    <section class="scene wish-scene" id="wish" data-chapter="WHY YOU ARE SPECIAL">
+      <div class="scene-inner wish-content">
+        <div class="eyebrow reveal">Chapter four · today is all about you</div>
+        <h2 class="display reveal reveal-delay-1">The world got<br><em>lucky today.</em></h2>
+        <p class="wish-text reveal reveal-delay-2">Because on this day, someone like you came into this world. And somehow, my world became a little warmer after that.</p>
+        <div class="wish-sign reveal reveal-delay-3">Happy birthday, my favourite person.</div>
+      </div>
+      <div class="scroll-cue" style="color:#d3bcb4">One last thing</div>
+    </section>
+
+    <!-- SCENE 06: final gift. Supplied image is intentionally saved for the end. -->
+    <section class="scene gift-scene" id="gift" data-chapter="THE LAST LITTLE GIFT">
+      <div class="scene-inner gift-content">
+        <div class="eyebrow reveal">Chapter five · the last little gift</div>
+        <h2 class="display reveal reveal-delay-1">And now…<br><em>for you.</em></h2>
+        <p class="body-copy reveal reveal-delay-2">A picture I wanted to keep close, with one little word that says everything.</p>
+        <div class="portrait-frame">
+          <div class="portrait-inner"><img src="assets/Bairan.webp" alt="A vintage sketch portrait of Panda and Sakhi"><div class="title-patch" aria-label="The original title is gently erased and replaced with Sakhi"><span class="new-title">सखी</span></div></div>
+        </div>
+        <div class="gift-caption reveal">Happy birthday, Sakhi.</div>
+        <div class="gift-sub reveal reveal-delay-1">Across every mile · I am cheering for you</div>
+        <p class="final-note reveal reveal-delay-2">“Distance is just a line on a map. You will always have a place in my heart.”</p>
+        <button class="restart reveal reveal-delay-3" id="restartBtn">Experience it once again ↺</button>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">SAKHI · MADE WITH LOVE, FROM A TO B</footer>
+
+  <!-- Background song: autoplay is attempted immediately. Mobile browsers may require the first tap. -->
+  <div class="music-ambience" aria-hidden="true">
+    <audio id="backgroundSong" src="assets/Barsaat.mp3" autoplay loop preload="auto"></audio>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ================================================================
+       PERSONALISE YOUR STORY HERE
+       Edit the text in these arrays. Keep the commas and quotation marks.
+       Chat: each entry becomes one bubble. Use speaker: 'me' or 'her'.
+       Letters: update the heading and message for each note.
+       ================================================================ */
+    const CHAT_MESSAGES = [
+      { speaker: 'her', text: 'Of course. Bolo, shunchi.' },
+      { speaker: 'me', text: 'Amader eto jhamela hoy, tar poreo tomar kache amader golper shobcheye sundor part konta?' },
+      { speaker: 'her', text: 'Maybe the way we still try to understand each other, even after a difficult day.' },
+      { speaker: 'me', text: 'And one more question… tomar birthday amar kache eto special keno jano?' },
+      { speaker: 'me', text: 'Because this is the day you came into the world. And I am grateful for that, every day.' },
+      { speaker: 'her', text: 'Aww, that is so sweet. You always know how to make me smile.' },
+      { speaker: 'me', text: 'I just want you to know that you are loved, today and always. Happy birthday, Sakhi.' },
+      { speaker: 'her', text: 'Thank you, Gopal Bhar. That means the world to me.' },
+      { speaker: 'me', text: 'Always, Sakhi. Always.' },
+      { speaker: 'her', text: 'I love you, Goppu. But ami Thakbo na Tomar Sathe ' },
+      {speaker: 'me', text: 'Thik Ache ami thakbo' }
+    ];
+    const LETTERS = [
+      { label:'NOTE 01 · THE HONEST PART', heading:'Even after the storms…', text:'Amader moddhe jhamela hoyeche, kichu kotha hoyto thik moto bola hoyni. But none of that changes how much you mean to me. I still choose us, with a softer heart and a little more understanding.' },
+      { label:'NOTE 02 · THE DISTANCE', heading:'Two places, still us.', text:'Map-e amra alada jaygay achi, but tomar ekta message amar puro din ta bhalo kore dite pare. Distance tough, but you are worth every bit of patience.' },
+      { label:'NOTE 03 · YOUR DAY', heading:'Today is special because…', text:'Ei din-e tumi eshechhile. The world got you, and somehow I got the chance to know you. That alone makes today worth celebrating.' },
+      { label:'NOTE 04 · MY WISH', heading:'More birthdays, more us.', text:'I do not need every day to be perfect. I just hope we keep learning, laughing, making up after silly fights, and choosing each other. One birthday at a time.' }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const toast = message => { const el=$('toast'); el.textContent=message; el.classList.add('show'); clearTimeout(window.__toastTimer); window.__toastTimer=setTimeout(()=>el.classList.remove('show'),2800); };
+    const parseCoords = value => { const p=value.split(',').map(v=>Number(v.trim())); return p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180?p:null; };
+    const distanceKm = (a,b) => { const r=n=>n*Math.PI/180,R=6371,d1=r(b[0]-a[0]),d2=r(b[1]-a[1]),q=Math.sin(d1/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(d2/2)**2; return 2*R*Math.atan2(Math.sqrt(q),Math.sqrt(1-q)); };
+
+    // Scroll-aware chapter indicator and restrained reveal transitions.
+    const scenes=[...document.querySelectorAll('.scene')];
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('in-view');}),{threshold:.14});
+    document.querySelectorAll('.reveal,.gift-scene').forEach(el=>revealObserver.observe(el));
+    const chapterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const index=scenes.indexOf(entry.target)+1;$('chapterIndicator').textContent=String(index).padStart(2,'0')+' / 06 · '+entry.target.dataset.chapter;}}),{threshold:.55});
+    scenes.forEach(scene=>chapterObserver.observe(scene));
+    function updateScrollProgress(){const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?scrollY/max:0;$('progressFill').style.width=(p*100)+'%';}
+    addEventListener('scroll',updateScrollProgress,{passive:true});updateScrollProgress();
+
+    $('beginBtn').addEventListener('click',()=>$('journey').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+    $('restartBtn').addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+
+    // Distance is calculated locally from the two editable coordinates.
+    function updateDistance(){const a=parseCoords($('locA').value),b=parseCoords($('locB').value);if(!a||!b){$('distanceValue').textContent='—';return false;}$('distanceValue').textContent=Math.round(distanceKm(a,b)).toLocaleString()+' km';return true;}
+    $('locA').addEventListener('change',updateDistance);$('locB').addEventListener('change',updateDistance);updateDistance();
+    $('routeBtn').addEventListener('click',()=>{
+      if(!updateDistance()){toast('Please enter both locations as latitude, longitude.');return;}
+      const panel=$('mapPanel');panel.classList.remove('journey-started');void panel.offsetWidth;panel.classList.add('journey-started');
+      $('journeyStatus').innerHTML='STATUS · <b>ON ITS WAY</b><br>A little pink heart is travelling from Panda to Sakhi.';$('mapCaption').textContent='A little closer, Panda. ♥';
+      $('routeBtn').disabled=true;$('routeBtn').textContent='Connecting…';
+      setTimeout(()=>{$('journeyStatus').innerHTML='STATUS · <b>CONNECTED</b><br>Panda and Sakhi. Two places, one birthday wish.';$('mapCaption').textContent='Panda → Sakhi. Always connected.';$('routeBtn').disabled=false;$('routeBtn').innerHTML='Replay our journey <span class="arrow">↻</span>';},5200);
+    });
+
+    // Chat template: sequential bubbles, with every line editable in CHAT_MESSAGES.
+    let chatIndex=0;
+    function addBubble(message){const bubble=document.createElement('div');bubble.className='bubble '+(message.speaker==='her'?'her':'me');const meta=document.createElement('span');meta.className='bubble-meta';meta.textContent=message.speaker==='her'?'You · a reply':'Me · a little note';bubble.append(meta,document.createTextNode(message.text));$('chatFeed').appendChild(bubble);$('chatFeed').scrollTop=$('chatFeed').scrollHeight;}
+    $('chatNext').addEventListener('click',()=>{
+      if(chatIndex>=CHAT_MESSAGES.length){$('letters').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return;}
+      const btn=$('chatNext');btn.disabled=true;const typing=document.createElement('div');typing.className='typing';typing.innerHTML='<i></i><i></i><i></i>';$('chatFeed').appendChild(typing);$('chatFeed').scrollTop=$('chatFeed').scrollHeight;
+      setTimeout(()=>{typing.remove();addBubble(CHAT_MESSAGES[chatIndex]);chatIndex++;$('chatCounter').textContent=String(chatIndex+1).padStart(2,'0')+' / '+String(CHAT_MESSAGES.length+1).padStart(2,'0')+' MESSAGES';btn.disabled=false;if(chatIndex>=CHAT_MESSAGES.length){btn.textContent='Continue to the letters →';} },620);
+    });
+
+    // Letter carousel: only one personal note is visible at a time.
+    let letterIndex=0;
+    function renderLetter(){const l=LETTERS[letterIndex];$('letterCount').textContent=l.label;$('letterHeading').textContent=l.heading;$('letterText').textContent=l.text;[...$('letterDots').children].forEach((dot,i)=>dot.classList.toggle('active',i===letterIndex));$('letterNext').innerHTML=letterIndex===LETTERS.length-1?'One last wish <span class="arrow">→</span>':'Read the next note <span class="arrow">→</span>';}
+    $('letterNext').addEventListener('click',()=>{if(letterIndex<LETTERS.length-1){letterIndex++;renderLetter();$('letterPaper').animate([{opacity:.35,transform:'translateY(9px) rotate(-.4deg)'},{opacity:1,transform:'translateY(0) rotate(-.4deg)'}],{duration:440,easing:'ease-out'});}else{$('wish').scrollIntoView({behavior:'smooth'});}});
+
+    // Barsaat starts on page load. If the browser blocks audible autoplay,
+    // retry in code on the visitor's first natural interaction (no music button).
+    const backgroundSong=$('backgroundSong');
+    function playBackgroundSong(){
+      if(!backgroundSong)return;
+      const playAttempt=backgroundSong.play();
+      if(playAttempt!==undefined)playAttempt.catch(()=>{});
+    }
+    setTimeout(playBackgroundSong,250);
+    setTimeout(playBackgroundSong,1200);
+    // If autoplay was blocked, the first tap/scroll gesture gives the browser permission.
+    document.addEventListener('pointerdown',playBackgroundSong,{once:true,capture:true});
+    document.addEventListener('keydown',playBackgroundSong,{once:true,capture:true});
+    document.addEventListener('touchstart',playBackgroundSong,{once:true,capture:true,passive:true});
+  </script>
+</body>
+</html>
